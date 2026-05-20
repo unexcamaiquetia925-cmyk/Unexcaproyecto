@@ -1,0 +1,18 @@
+{
+    "documentos": [
+        {
+            "archivo_original": "Maria.pdf",
+            "ruta": "uploads/documentos/maria.pdf",
+            "categoria": "Plan de Estudio",
+            "fecha": "15/01/2025",
+            "tamaño": "2.5 MB"
+        },
+        {
+            "archivo_original": "Reglamento_Estudiantil_UNEXCA.pdf",
+            "ruta": "uploads/documentos/Reglamento_Estudiantil_UNEXCA.pdf",
+            "categoria": "Reglamento",
+            "fecha": "05/03/2024",
+            "tamaño": "3.1 MB"
+        }
+    ]
+}

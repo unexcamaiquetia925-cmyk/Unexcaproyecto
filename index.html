@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNEXCA La Guaira - Universidad Nacional Experimental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --azul-rey: #003366;
+            --azul-brillante: #0066cc;
+            --azul-claro: #4d94ff;
+            --blanco: #ffffff;
+            --gris-claro: #f5f5f5;
+            --gris: #e0e0e0;
+            --sombra-suave: 0 5px 15px rgba(0,0,0,0.05);
+            --sombra-media: 0 8px 20px rgba(0,0,0,0.1);
+            --sombra-fuerte: 0 10px 25px rgba(0,51,102,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--blanco);
+            color: var(--azul-rey);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--blanco);
+            color: var(--azul-rey);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gris);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+            max-width: 100%;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--azul-rey);
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--azul-rey);
+            opacity: 0.8;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--azul-rey);
+            color: #ffffff;
+            background: #003366;
+        }
+
+        .btn-outline:hover {
+            color: var(--blanco);
+            box-shadow: 0 0 10px rgba(0, 102, 204, 0.7);
+        }
+
+        .btn-filled {
+            background: var(--azul-rey);
+            color: var(--blanco);
+            border: 2px solid var(--azul-rey);
+            box-shadow: 0 0 10px rgba(0, 51, 102, 0.3);
+        }
+
+        .btn-filled:hover {
+            background: var(--azul-brillante);
+            border-color: var(--azul-brillante);
+            box-shadow: 0 0 15px rgba(0, 102, 204, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--azul-rey);
+            border-radius: 50%;
+            color: var(--blanco);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            background: var(--azul-brillante);
+        }
+
+        /* Navigation */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-menu li {
+            flex: 0 1 auto;
+            position: relative; /* Necesario para posicionar el dropdown */
+        }
+
+        .nav-menu li a {
+            color: var(--azul-rey);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: block;
+        }
+
+        .nav-menu li a:hover {
+            background: rgba(0, 51, 102, 0.1);
+            color: var(--azul-brillante);
+        }
+
+        .nav-menu li a.active {
+            background: var(--azul-rey);
+            color: var(--blanco);
+        }
+
+        /* ===== ESTILOS PARA EL MENÚ DESPLEGABLE (DROPDOWN) ===== */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--blanco);
+            min-width: 200px;
+            box-shadow: var(--sombra-media);
+            border-radius: 8px;
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: 1px solid var(--gris);
+            list-style: none;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu li a {
+            padding: 10px 20px;
+            color: var(--azul-rey);
+            display: block;
+            transition: all 0.3s ease;
+            border-radius: 0;
+        }
+
+        .dropdown-menu li a:hover {
+            background: var(--gris-claro);
+            color: var(--azul-brillante);
+            padding-left: 25px;
+        }
+
+        /* Estilos para móvil - el menú desplegable se manejará con JavaScript */
+        @media (max-width: 768px) {
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                padding: 0 0 0 20px;
+                background: transparent;
+                display: none; /* Oculto por defecto en móvil */
+                border: none;
+            }
+
+            .dropdown.active .dropdown-menu {
+                display: block; /* Se muestra cuando la clase 'active' está presente */
+            }
+
+            .dropdown > a i {
+                margin-left: auto; /* Empuja la flecha a la derecha en móvil */
+            }
+
+            .dropdown-menu li a {
+                padding: 8px 15px;
+            }
+
+            .dropdown-menu li a:hover {
+                padding-left: 20px;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--azul-rey);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanco);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Secciones */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--azul-rey);
+            font-size: 2.2rem;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--azul-rey);
+            margin: 10px auto;
+        }
+
+        /* About */
+        #about {
+            background-color: var(--gris-claro);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            color: var(--azul-rey);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--sombra-fuerte);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Programas - Slider */
+        .programs-slider-container {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .programs-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 30px;
+        }
+
+        .program-card {
+            flex: 0 0 calc(33.333% - 20px);
+            background: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gris);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .program-image {
+            height: 200px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .program-card:hover .program-image img {
+            transform: scale(1.08);
+        }
+
+        .program-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-content h3 {
+            color: var(--azul-rey);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        .program-content p {
+            color: var(--azul-rey);
+            flex-grow: 1;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .slider-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--azul-rey);
+            color: var(--blanco);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .slider-btn:hover {
+            background: var(--azul-brillante);
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .slider-btn:disabled {
+            background: var(--gris);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gris);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--azul-rey);
+            transform: scale(1.2);
+        }
+
+        /* News Section Mejorada */
+        .news-section {
+            background: linear-gradient(135deg, var(--gris-claro) 0%, var(--blanco) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,102,204,0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .news-card {
+            background: var(--blanco);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--sombra-media);
+            transition: all 0.4s ease;
+            border: 1px solid var(--gris);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .news-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+            flex-shrink: 0;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .news-card:hover .news-image {
+            transform: scale(1.08);
+        }
+
+        .news-date-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: var(--azul-rey);
+            color: var(--blanco);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,51,102,0.3);
+            z-index: 2;
+            backdrop-filter: blur(5px);
+            background: rgba(0,51,102,0.95);
+        }
+
+        .news-date-badge i {
+            font-size: 0.8rem;
+            color: var(--azul-claro);
+        }
+
+        .news-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--azul-brillante);
+            color: var(--blanco);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .news-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--blanco);
+            position: relative;
+        }
+
+        .news-title {
+            color: var(--azul-rey);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .news-card:hover .news-title {
+            color: var(--azul-brillante);
+        }
+
+        .news-description {
+            color: var(--azul-rey);
+            opacity: 0.8;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .news-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--gris);
+        }
+
+        .news-stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .news-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .news-stat i {
+            color: var(--azul-claro);
+            font-size: 0.75rem;
+        }
+
+        .news-read-more {
+            color: var(--azul-rey);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: var(--gris-claro);
+        }
+
+        .news-read-more:hover {
+            background: var(--azul-rey);
+            color: var(--blanco);
+            gap: 10px;
+        }
+
+        .news-read-more i {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .news-read-more:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Botón Ver Más Noticias */
+        .news-button-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .btn-news {
+            background: transparent;
+            border: 2px solid var(--azul-rey);
+            color: var(--azul-rey);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-news:hover {
+            background: var(--azul-rey);
+            color: var(--blanco);
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-media);
+            gap: 15px;
+        }
+
+        .btn-news i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-news:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--azul-rey);
+            color: var(--blanco);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--blanco);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--blanco);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: var(--blanco);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--azul-brillante);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Video Popup */
+        .video-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .video-popup.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-container {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 102, 204, 0.5);
+        }
+
+        .video-popup video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--azul-brillante);
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .program-card {
+                flex: 0 0 calc(50% - 15px);
+            }
+            
+            .news-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .video-container {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                justify-content: center;
+                margin-bottom: 15px;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo img {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .header-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--blanco);
+                z-index: 100;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px 0;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 10px;
+                right: 20px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 250px;
+                margin-bottom: 10px;
+            }
+            
+            .program-card {
+                flex: 0 0 100%;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .about-text, .contact-info {
+                margin-bottom: 30px;
+            }
+            
+            .video-container {
+                width: 95%;
+            }
+            
+            .news-image-container {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            
+            .programs-slider-container {
+                padding: 10px 0;
+            }
+            
+            .program-card, .news-card {
+                margin: 0;
+            }
+            
+            .news-grid, .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .news-image-container {
+                height: 180px;
+            }
+            
+            .news-title {
+                font-size: 1.2rem;
+            }
+            
+            .news-footer {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .btn-news {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Popup -->
+    <div class="video-popup" id="videoPopup">
+        <div class="video-container">
+            <button class="close-btn" id="closeBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            <video id="introVideo" autoplay muted>
+                <source src="uploads/video.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="assets/images/unexca.jpg" alt="Logo UNEXCA">
+                    <div class="logo-text">
+                        <h1>UNEXCA La Guaira</h1>
+                        <p>Sede Maiquetia</p>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="social-buttons">
+                        <a href="https://www.facebook.com/UnexcaVE/?locale=es_LA" class="social-btn" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/unexcalgvzla/?hl=es" class="social-btn" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCAKfvbS3HNivAswhcda1a8A" class="social-btn" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <button class="mobile-menu-btn" aria-label="Menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="universidad.html">La Universidad</a></li>
+                    <li><a href="carreras.html">Ofertas Académicas</a></li>
+                    <li><a href="plan-estudio.html">Plan de Estudio</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Formando Profesionales para el Desarrollo Regional</h2>
+            <p>La Universidad Nacional Experimental de La Guaira ofrece educación superior de calidad con enfoque en la innovación y el desarrollo sostenible.</p>
+            <div class="hero-buttons">
+                <a href="carreras.html" class="btn btn-filled">Ver Programas</a>
+                <a href="universidad.html" class="btn btn-outline">Información</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>La Universidad Nacional Experimental de La Guaira (UNEXCA) es una institución de educación superior comprometida con la formación integral de profesionales capaces de contribuir al desarrollo regional y nacional.</p>
+                    <p>Fundada con el propósito de expandir las oportunidades de educación superior en la región, nuestra universidad combina excelencia académica con un fuerte compromiso social.</p>
+                    <p>Contamos con instalaciones modernas, laboratorios equipados y un cuerpo docente altamente calificado para ofrecer una educación de calidad que responda a las necesidades del entorno.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://laverdaddevargas.com/wp-content/uploads/2023/12/UNEXCA.jpg" alt="Campus UNEXCA">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" style="background-color: #ffffff;">
+        <div class="container">
+            <h2 class="section-title">Programas Académicos</h2>
+            <div class="programs-slider-container">
+                <div class="programs-slider" id="programsSlider">
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="uploads/informatica.jpg" alt="Informática">
+                        </div>
+                        <div class="program-content">
+                            <h3>Informática</h3>
+                            <p>Formamos ingenieros capaces de diseñar, implementar y gestionar sistemas informáticos para optimizar procesos organizacionales.</p>
+                            <a href="carreras.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">Más información</a>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="uploads/administracion.png" alt="Administración">
+                        </div>
+                        <div class="program-content">
+                            <h3>Administración</h3>
+                            <p>Te permite adquirir habilidades clave para la gestión empresarial, desde planificación estratégica hasta el manejo de recursos y la toma de decisiones financieras.</p>
+                            <a href="carreras.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">Más información</a>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="https://curriculoluzcol.wordpress.com/wp-content/uploads/2015/02/contadores1.jpg" alt="Contaduría">
+                        </div>
+                        <div class="program-content">
+                            <h3>Contaduría Pública</h3>
+                            <p>Formamos contadores con sólidos conocimientos en normativas financieras y capacidad para la toma de decisiones estratégicas.</p>
+                            <a href="carreras.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">Más información</a>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1035&q=80" alt="Turismo">
+                        </div>
+                        <div class="program-content">
+                            <h3>Turismo</h3>
+                            <p>Formamos profesionales capaces de planificar, gestionar y desarrollar actividades turísticas sostenibles, aprovechando el potencial de nuestra región costera.</p>
+                            <a href="carreras.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">Más información</a>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1122&q=80" alt="Educación Especial">
+                        </div>
+                        <div class="program-content">
+                            <h3>Educación Especial</h3>
+                            <p>Formamos educadores especializados en atender la diversidad, con herramientas para diseñar estrategias pedagógicas inclusivas y adaptadas a diferentes necesidades.</p>
+                            <a href="carreras.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">Más información</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" id="prevBtn" aria-label="Anterior">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn" id="nextBtn" aria-label="Siguiente">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section Mejorada -->
+    <section id="news" class="news-section">
+        <div class="container">
+            <h2 class="section-title">Noticias y Eventos</h2>
+            
+            <div class="news-grid">
+                <!-- Noticia 1 -->
+                <div class="news-card">
+                    <div class="news-image-container">
+                        <img src="uploads/noticias y eventos/noticia1.png" alt="Inscripciones" class="news-image">
+                        <span class="news-date-badge">
+                            <i class="far fa-calendar-alt"></i> 15 Oct, 2023
+                        </span>
+                        <span class="news-category">Académico</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Proceso de Inscripciones Abierto</h3>
+                        <p class="news-description">La UNEXCA anuncia la apertura del proceso de inscripciones para el próximo período académico. No pierdas la oportunidad de formar parte de nuestra comunidad universitaria.</p>
+                        <div class="news-footer">
+                            <div class="news-stats">
+                                <span class="news-stat">
+                                    <i class="far fa-eye"></i> 245
+                                </span>
+                                <span class="news-stat">
+                                    <i class="far fa-heart"></i> 18
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Noticia 2 -->
+                <div class="news-card">
+                    <div class="news-image-container">
+                        <img src="uploads/noticias y eventos/noticia2.jpg" alt="Conferencia" class="news-image">
+                        <span class="news-date-badge">
+                            <i class="far fa-calendar-alt"></i> 05 Oct, 2023
+                        </span>
+                        <span class="news-category">Evento</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Conferencia sobre Innovación Tecnológica</h3>
+                        <p class="news-description">Expertos nacionales e internacionales compartirán tendencias en innovación tecnológica y su impacto en el desarrollo regional. ¡Te esperamos!</p>
+                        <div class="news-footer">
+                            <div class="news-stats">
+                                <span class="news-stat">
+                                    <i class="far fa-eye"></i> 189
+                                </span>
+                                <span class="news-stat">
+                                    <i class="far fa-heart"></i> 24
+                                </span>
+                            </div>  
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Noticia 3 -->
+                <div class="news-card">
+                    <div class="news-image-container">
+                        <img src="uploads/noticias y eventos/noticia3.jpg" alt="Graduación" class="news-image">
+                        <span class="news-date-badge">
+                            <i class="far fa-calendar-alt"></i> 28 Sep, 2023
+                        </span>
+                        <span class="news-category">Graduación</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Ceremonia de Graduación 2023</h3>
+                        <p class="news-description">Celebraremos la ceremonia de graduación el próximo 15 de diciembre. Más de 200 nuevos profesionales recibirán sus títulos universitarios.</p>
+                        <div class="news-footer">
+                            <div class="news-stats">
+                                <span class="news-stat">
+                                    <i class="far fa-eye"></i> 312
+                                </span>
+                                <span class="news-stat">
+                                    <i class="far fa-heart"></i> 45
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>UNEXCA La Guaira</h3>
+                    <p>Universidad Nacional Experimental Comprometida Con La Excelencia Académica y El Desarrollo Regional.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/UnexcaVE/?locale=es_LA"><i class="fab fa-facebook-f"></i></a> 
+                        <a href="https://www.instagram.com/unexcalgvzla/?hl=es"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/channel/UCAKfvbS3HNivAswhcda1a8A"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="universidad.html">La Universidad</a></li>
+                        <li><a href="carreras.html">Programas Académicos</a></li> 
+                        <li><a href="#news">Noticias</a></li>  
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Recursos</h3>
+                    <ul class="footer-links">
+                        <li>Portal Estudiantil</li>
+                        <li>Calendario Académico</li>
+                        <li>Biblioteca Digital</li>
+                        <li>Reglamentos</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> C. Real de Pariata, Maiquetia, La Guaira</li>
+                        <li><i class="fas fa-phone"></i> +58 (212) 555-1234</li>
+                        <li><i class="fas fa-envelope"></i> info@unexca.laguaira.gob.ve</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <?php echo date("Y"); ?> UNEXCA La Guaira. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Video Popup funcionalidad
+        const videoPopup = document.getElementById('videoPopup');
+        const introVideo = document.getElementById('introVideo');
+        const closeBtn = document.getElementById('closeBtn');
+        
+        // Verificar si el video existe antes de mostrar el popup
+        // Por ahora, si no hay video, ocultamos el popup
+        introVideo.addEventListener('error', function() {
+            videoPopup.style.display = 'none';
+        });
+        
+        // Ocultar el popup cuando el video termine
+        introVideo.addEventListener('ended', function() {
+            videoPopup.classList.add('hidden');
+            setTimeout(() => {
+                videoPopup.style.display = 'none';
+            }, 500);
+        });
+        
+        // Cerrar el popup al hacer clic en el botón de cerrar
+        closeBtn.addEventListener('click', function() {
+            videoPopup.classList.add('hidden');
+            setTimeout(() => {
+                videoPopup.style.display = 'none';
+            }, 500);
+        });
+        
+        // Cerrar el popup al hacer clic fuera del video
+        videoPopup.addEventListener('click', function(e) {
+            if (e.target === videoPopup) {
+                videoPopup.classList.add('hidden');
+                setTimeout(() => {
+                    videoPopup.style.display = 'none';
+                }, 500);
+            }
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navMenu = document.querySelector('.nav-menu');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!navMenu.contains(event.target) && !mobileMenuBtn.contains(event.target) && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // ===== FUNCIONALIDAD PARA EL DROPDOWN EN MÓVIL =====
+        // Esto permite que en móvil, al hacer clic en "Plan de Estudio" se despliegue el submenú
+        document.querySelectorAll('.dropdown > a').forEach(dropdownToggle => {
+            dropdownToggle.addEventListener('click', function(e) {
+                // Solo en móvil (cuando el menú está en columna)
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const dropdown = this.parentElement;
+                    dropdown.classList.toggle('active');
+                    
+                    // Cambiar la flecha
+                    const icon = this.querySelector('i');
+                    if (icon) {
+                        if (dropdown.classList.contains('active')) {
+                            icon.style.transform = 'rotate(180deg)';
+                        } else {
+                            icon.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                }
+            });
+        });
+
+        // Programs Slider
+        const slider = document.getElementById('programsSlider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const sliderDots = document.getElementById('sliderDots');
+        
+        const cards = document.querySelectorAll('.program-card');
+        let currentSlide = 0;
+        let cardsPerView = 1;
+        let totalSlides = cards.length;
+        
+        function calculateCardsPerView() {
+            const screenWidth = window.innerWidth;
+            
+            if (screenWidth >= 992) {
+                cardsPerView = 3;
+            } else if (screenWidth >= 768) {
+                cardsPerView = 2;
+            } else {
+                cardsPerView = 1;
+            }
+            
+            totalSlides = Math.ceil(cards.length / cardsPerView);
+            updateDots();
+            
+            if (currentSlide >= totalSlides) {
+                currentSlide = totalSlides - 1;
+            }
+            
+            updateSlider();
+        }
+        
+        function updateDots() {
+            sliderDots.innerHTML = '';
+            
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('slider-dot');
+                if (i === currentSlide) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                sliderDots.appendChild(dot);
+            }
+        }
+        
+        function updateSlider() {
+            const translateX = -currentSlide * 100;
+            slider.style.transform = `translateX(${translateX}%)`;
+            
+            document.querySelectorAll('.slider-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+        
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlider();
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlider();
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlider();
+            }
+        }
+        
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        calculateCardsPerView();
+        window.addEventListener('resize', calculateCardsPerView);
+    </script>
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNEXCA La Guaira - Plan de Estudio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --azul-rey: #003366;
+            --azul-brillante: #0066cc;
+            --azul-claro: #4d94ff;
+            --blanco: #ffffff;
+            --gris-claro: #f5f5f5;
+            --gris: #e0e0e0;
+            --sombra-media: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--blanco);
+            color: var(--azul-rey);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--blanco);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gris);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--azul-rey);
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--azul-rey);
+            opacity: 0.8;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--azul-rey);
+            border-radius: 50%;
+            color: var(--blanco);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            background: var(--azul-brillante);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-menu li a {
+            color: var(--azul-rey);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: block;
+        }
+
+        .nav-menu li a:hover {
+            background: rgba(0, 51, 102, 0.1);
+            color: var(--azul-brillante);
+        }
+
+        .nav-menu li a.active {
+            background: var(--azul-rey);
+            color: var(--blanco);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--blanco);
+            min-width: 200px;
+            box-shadow: var(--sombra-media);
+            border-radius: 8px;
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: 1px solid var(--gris);
+            list-style: none;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li a {
+            padding: 10px 20px;
+            color: var(--azul-rey);
+            display: block;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu li a:hover {
+            background: var(--gris-claro);
+            color: var(--azul-brillante);
+            padding-left: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                padding: 0 0 0 20px;
+                background: transparent;
+                display: none;
+                border: none;
+            }
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+            .dropdown > a i {
+                margin-left: auto;
+            }
+            .dropdown-menu li a {
+                padding: 8px 15px;
+                white-space: normal;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--azul-rey);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanco);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .documentos-section {
+            padding: 50px 0;
+            background-color: var(--gris-claro);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+            color: var(--azul-rey);
+            font-size: 2rem;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--azul-rey);
+            margin: 10px auto;
+        }
+
+        .documentos-cuadro {
+            background: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--sombra-media);
+            border: 1px solid var(--gris);
+        }
+
+        .cuadro-header {
+            background: linear-gradient(135deg, var(--azul-rey), var(--azul-brillante));
+            color: var(--blanco);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .cuadro-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .busqueda {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .busqueda input {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 25px;
+            width: 250px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .busqueda span {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+        }
+
+        .tabla-documentos {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabla-documentos table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabla-documentos th {
+            background: var(--gris-claro);
+            color: var(--azul-rey);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--gris);
+        }
+
+        .tabla-documentos td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--gris);
+            vertical-align: middle;
+        }
+
+        .tabla-documentos tr:hover {
+            background: rgba(0, 51, 102, 0.03);
+        }
+
+        .documento-icono {
+            width: 40px;
+            text-align: center;
+        }
+
+        .documento-icono i {
+            font-size: 1.8rem;
+            color: #dc3545;
+        }
+
+        .documento-nombre {
+            font-weight: 500;
+            color: var(--azul-rey);
+        }
+
+        .documento-nombre-pequeno {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        .btn-descargar {
+            background: var(--azul-rey);
+            color: var(--blanco);
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-descargar:hover {
+            background: var(--azul-brillante);
+            transform: translateY(-2px);
+        }
+
+        .sin-resultados {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .sin-resultados i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--gris);
+        }
+
+        footer {
+            background: var(--azul-rey);
+            color: var(--blanco);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 35px;
+            height: 2px;
+            background: var(--blanco);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--blanco);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: var(--blanco);
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--azul-brillante);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo {
+                justify-content: center;
+                margin-bottom: 15px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo img {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            .header-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--blanco);
+                z-index: 100;
+                padding: 20px 0;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 10px;
+                right: 20px;
+            }
+            .hero {
+                padding: 50px 0;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .cuadro-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .busqueda input {
+                width: auto;
+            }
+            .tabla-documentos th:nth-child(3),
+            .tabla-documentos td:nth-child(3) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .documento-icono {
+                display: none;
+            }
+            .btn-descargar span {
+                display: none;
+            }
+            .btn-descargar i {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="assets/images/unexca.jpg" alt="Logo UNEXCA" onerror="this.style.display='none'">
+                    <div class="logo-text">
+                        <h1>UNEXCA La Guaira</h1>
+                        <p>Sede Maiquetia</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="social-buttons">
+                        <a href="https://www.facebook.com/UnexcaVE/?locale=es_LA" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/unexcalgvzla/?hl=es" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/channel/UCAKfvbS3HNivAswhcda1a8A" class="social-btn"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="universidad.html">La Universidad</a></li>
+                    <li><a href="carreras.html">Ofertas Académicas</a></li>
+                    <li><a href="plan-estudio.html" class="active">Plan de Estudio</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Documentos Académicos</h2>
+            <p>Accede a todos los documentos y materiales académicos disponibles.</p>
+        </div>
+    </section>
+
+    <section class="documentos-section">
+        <div class="container">
+            <h2 class="section-title">Documentos Académicos</h2>
+
+            <div class="documentos-cuadro">
+                <div class="cuadro-header">
+                    <h3>
+                        <i class="fas fa-folder-open"></i>
+                        Biblioteca de Documentos
+                    </h3>
+                    <div class="busqueda">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="buscarDocumento" placeholder="Buscar documento..." onkeyup="filtrarDocumentos()">
+                        <span id="contadorDocumentos"><i class="fas fa-file-pdf"></i> <span id="totalDocs">0</span> documentos</span>
+                    </div>
+                </div>
+                
+                <div class="tabla-documentos">
+                    <table id="tablaDocumentos">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px"></th>
+                                <th>Documento</th>
+                                <th>Categoría</th>
+                                <th>Fecha</th>
+                                <th>Tamaño</th>
+                                <th style="width: 100px">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla">
+                            <tr>
+                                <td colspan="6" class="sin-resultados">
+                                    <i class="fas fa-spinner fa-pulse"></i>
+                                    <p>Cargando documentos de la carpeta uploads/documentos/...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>UNEXCA La Guaira</h3>
+                    <p>Universidad Nacional Experimental comprometida con la excelencia académica y el desarrollo regional.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/UnexcaVE/?locale=es_LA"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/unexcalgvzla/?hl=es"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/channel/UCAKfvbS3HNivAswhcda1a8A"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="universidad.html">La Universidad</a></li>
+                        <li><a href="carreras.html">Ofertas Académicas</a></li>
+                        <li><a href="plan-estudio.html">Plan de Estudio</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> C. Real de Pariata, Maiquetia, La Guaira</li>
+                        <li><i class="fas fa-phone"></i> +58 (212) 555-1234</li>
+                        <li><i class="fas fa-envelope"></i> info@unexca.laguaira.gob.ve</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UNEXCA La Guaira. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        document.querySelector('.mobile-menu-btn')?.addEventListener('click', function() {
+            document.querySelector('.nav-menu')?.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(event) {
+            const navMenu = document.querySelector('.nav-menu');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            if (navMenu && mobileMenuBtn && !navMenu.contains(event.target) && !mobileMenuBtn.contains(event.target) && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Variables globales
+        let todosLosDocumentos = [];
+
+        function limpiarNombreArchivo(nombre) {
+            let nombreSinExtension = nombre.replace(/\.(pdf|doc|docx|xls|xlsx|ppt|pptx)$/i, '');
+            nombreSinExtension = nombreSinExtension.replace(/[_\-]/g, ' ');
+            return nombreSinExtension.split(' ').map(palabra => 
+                palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase()
+            ).join(' ');
+        }
+
+        function obtenerCategoria(nombreArchivo) {
+            const nombre = nombreArchivo.toLowerCase();
+            if (nombre.includes('plan') || nombre.includes('pensum')) return 'Plan de Estudio';
+            if (nombre.includes('horario')) return 'Horario';
+            if (nombre.includes('reglamento')) return 'Reglamento';
+            if (nombre.includes('guia')) return 'Guía';
+            if (nombre.includes('calendario')) return 'Calendario';
+            if (nombre.includes('manual')) return 'Manual';
+            if (nombre.includes('syllabus') || nombre.includes('silabo')) return 'Syllabus';
+            if (nombre.includes('trabajo') || nombre.includes('tesis')) return 'Trabajo Académico';
+            return 'Documento';
+        }
+
+        function formatearFecha(fecha) {
+            if (!fecha) return 'No disponible';
+            try {
+                const f = new Date(fecha);
+                return f.toLocaleDateString('es-ES');
+            } catch(e) {
+                return fecha;
+            }
+        }
+
+        function renderizarTabla(documentos) {
+            const tbody = document.getElementById('cuerpoTabla');
+            const totalSpan = document.getElementById('totalDocs');
+            
+            if (totalSpan) totalSpan.textContent = documentos.length;
+
+            if (documentos.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="sin-resultados">
+                            <i class="fas fa-folder-open"></i>
+                            <p>📁 No hay documentos en la carpeta <strong>uploads/documentos/</strong></p>
+                            <p style="font-size: 0.85rem; margin-top: 10px;">
+                                Para agregar documentos:<br>
+                                1. Crea la carpeta <strong>uploads/documentos/</strong><br>
+                                2. Coloca tus archivos PDF allí<br>
+                                3. Actualiza el archivo <strong>docs/documentos.json</strong> con la lista
+                            </p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = documentos.map(doc => `
+                <tr class="documento-fila" data-nombre="${doc.nombre.toLowerCase()}">
+                    <td class="documento-icono">
+                        <i class="fas fa-file-pdf"></i>
+                    </td>
+                    <td>
+                        <div class="documento-nombre">${escapeHtml(doc.nombre)}</div>
+                        <div class="documento-nombre-pequeno">
+                            <i class="fas fa-file"></i> ${escapeHtml(doc.archivo_original)}
+                        </div>
+                    </td>
+                    <td>
+                        <span style="background: var(--gris-claro); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;">
+                            <i class="fas fa-tag"></i> ${escapeHtml(doc.categoria)}
+                        </span>
+                    </td>
+                    <td style="font-size: 0.85rem;">
+                        <i class="far fa-calendar-alt"></i> ${escapeHtml(doc.fecha)}
+                    </td>
+                    <td style="font-size: 0.85rem;">
+                        <i class="fas fa-database"></i> ${escapeHtml(doc.tamaño)}
+                    </td>
+                    <td>
+                        <a href="${escapeHtml(doc.ruta)}" class="btn-descargar" target="_blank">
+                            <i class="fas fa-download"></i>
+                            <span>Abrir</span>
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function filtrarDocumentos() {
+            const busqueda = document.getElementById('buscarDocumento')?.value.toLowerCase() || '';
+            
+            if (!todosLosDocumentos.length) return;
+            
+            const documentosFiltrados = todosLosDocumentos.filter(doc => {
+                return doc.nombre.toLowerCase().includes(busqueda) || 
+                       doc.archivo_original.toLowerCase().includes(busqueda) || 
+                       doc.categoria.toLowerCase().includes(busqueda);
+            });
+            
+            renderizarTabla(documentosFiltrados);
+        }
+
+        // Cargar documentos desde el JSON
+        async function cargarDocumentos() {
+            const tbody = document.getElementById('cuerpoTabla');
+            
+            try {
+                // Intentar cargar el archivo JSON con la lista real de documentos
+                const response = await fetch('docs/documentos.json?t=' + Date.now());
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    if (data.documentos && data.documentos.length > 0) {
+                        todosLosDocumentos = data.documentos.map(doc => ({
+                            ...doc,
+                            nombre: limpiarNombreArchivo(doc.archivo_original || doc.nombre),
+                            categoria: doc.categoria || obtenerCategoria(doc.archivo_original || doc.nombre)
+                        }));
+                        renderizarTabla(todosLosDocumentos);
+                        return;
+                    }
+                }
+                
+                throw new Error('No se encontró el archivo documentos.json');
+                
+            } catch (error) {
+                console.log('Error cargando documentos.json:', error);
+                
+                // Mostrar mensaje para crear el JSON
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="sin-resultados">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>⚠️ No se encontró el archivo <strong>docs/documentos.json</strong></p>
+                            <p style="font-size: 0.85rem; margin-top: 15px;">
+                                <strong>Para mostrar tus documentos reales:</strong><br><br>
+                                1. Crea la carpeta <strong>docs/</strong> en la raíz de tu sitio<br>
+                                2. Crea el archivo <strong>docs/documentos.json</strong><br>
+                                3. Coloca tus archivos PDF en <strong>uploads/documentos/</strong><br><br>
+                                <strong>Ejemplo del contenido de documentos.json:</strong><br>
+                                <code style="background:#f0f0f0; display:inline-block; padding:10px; text-align:left; margin-top:10px; font-size:11px;">
+{<br>
+&nbsp;&nbsp;"documentos": [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"archivo_original": "Plan_de_Estudio_Ingenieria.pdf",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"ruta": "uploads/documentos/Plan_de_Estudio_Ingenieria.pdf",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"categoria": "Plan de Estudio",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"fecha": "15/01/2025",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"tamaño": "2.5 MB"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;]<br>
+}
+                                </code>
+                            </p>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Inicializar
+        cargarDocumentos();
+    </script>
+</body>
+</html>
